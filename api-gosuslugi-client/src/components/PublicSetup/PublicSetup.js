@@ -245,7 +245,7 @@ export default function PublicSetup() {
         </Row>
       </Card>
 
-      <Card title="Фактические данные — заполните вручную">
+      <Card title="Фактические данные - заполните вручную">
         <Alert
           type="warning"
           showIcon

@@ -68,7 +68,7 @@ describe('App Component Basic Rendering Tests', () => {
     render(<App />);
     fireEvent.click(screen.getByText('Настройка'));
     expect(screen.getByText('Ручная настройка подключения')).toBeInTheDocument();
-    expect(screen.getByText('Фактические данные — заполните вручную')).toBeInTheDocument();
+    expect(screen.getByText('Фактические данные - заполните вручную')).toBeInTheDocument();
     expect(screen.queryByText(/Мастер настройки/)).not.toBeInTheDocument();
   });
 

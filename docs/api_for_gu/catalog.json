@@ -66,12 +66,12 @@
     {
       "kind": "core-specification",
       "serviceCode": null,
-      "title": "Спецификация API ЕПГУ, версия 1.14",
-      "published": "2026-01-29",
-      "url": "https://gu-st.ru/content/partners/api_for_gu/Specifikaciya_API_EPGU_v1_14.docx",
-      "file": "source/Specifikaciya_API_EPGU_v1_14.docx",
-      "bytes": 397044,
-      "sha256": "0c50f630f233935621d4c4f0b3ac0f3a714e355222120b5ef8bfd4fd48c36d31"
+      "title": "Спецификация API ЕПГУ, версия 1.15",
+      "published": "2026-09-07",
+      "url": "https://gu-st.ru/content/partners/api_for_gu/Specifikaciya_API_EPGU_v1_15.docx",
+      "file": "source/Specifikaciya_API_EPGU_v1_15.docx",
+      "bytes": 408137,
+      "sha256": "64d726546d6cd632d59291a6d81045ff4a1e1a45f21409f79fe04adb39b16589"
     },
     {
       "kind": "service-specification",

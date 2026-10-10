@@ -1,6 +1,6 @@
 # Каталог услуг и контрактов API ЕПГУ
 
-> Снимок официального [каталога API Госуслуг](https://partners.gosuslugi.ru/catalog/api_for_gu) прочитан **12 августа 2026 года**, сверен **21 августа 2026 года**. Авторитетный базовый документ - [API ЕПГУ v1.14 от 29.01.2026](https://gu-st.ru/content/partners/api_for_gu/Specifikaciya_API_EPGU_v1_14.docx).
+> Снимок официального [каталога API Госуслуг](https://partners.gosuslugi.ru/catalog/api_for_gu) прочитан **12 августа 2026 года**, сверен **21 августа 2026 года**. Авторитетный базовый документ - [API ЕПГУ v1.15 от 07.09.2026](https://gu-st.ru/content/partners/api_for_gu/Specifikaciya_API_EPGU_v1_15.docx), изменения относительно v1.13 и v1.14 разобраны в [`SPEC_CHANGES.md`](./SPEC_CHANGES.md).
 
 В локальном снимке 29 документов: 21 спецификация отдельной услуги и 8 общих документов. Их URL, размер и SHA-256 записаны в [`api_for_gu/catalog.json`](./api_for_gu/catalog.json). Backend-источник готовности - [`../api-gosuslugi-backend/service_profiles.json`](../api-gosuslugi-backend/service_profiles.json), а не само наличие строки на портале.
 
@@ -17,7 +17,7 @@
 
 | Документ | Дата/версия | Локальная копия | Официальный источник |
 |---|---|---|---|
-| Спецификация API ЕПГУ | v1.14, 29.01.2026 | после sync: `source/Specifikaciya_API_EPGU_v1_14.docx` | [DOCX](https://gu-st.ru/content/partners/api_for_gu/Specifikaciya_API_EPGU_v1_14.docx) |
+| Спецификация API ЕПГУ | v1.15, 07.09.2026 | после sync: `source/Specifikaciya_API_EPGU_v1_15.docx` | [DOCX](https://gu-st.ru/content/partners/api_for_gu/Specifikaciya_API_EPGU_v1_15.docx) |
 | Спецификация API ГЭПС | v1.0, 29.01.2026 | после sync: `source/Specifikaciya_API_GEPS_v1.0.docx` | [DOCX](https://gu-st.ru/content/partners/api_for_gu/Specifikaciya_API_GEPS_v1.0.docx) |
 | Регламент подключения к API Госуслуг | v1.8, 06.03.2026 | после sync: `source/Reglament_podklyucheniya_k_API_Gosuslug_1_8.docx` | [DOCX](https://gu-st.ru/content/partners/api_for_gu/Reglament_podklyucheniya_k_API_Gosuslug_1_8.docx) |
 | Руководство организации-потребителя по API-Key | v3.3, 31.01.2023 | локально после sync | [DOCX](https://gu-st.ru/content/partners/api_for_gu/Rukovodstvo_polzovatelya_dlya_organizacii-potrebitelya_po_formirovaniyu_API-Key_i_polucheniyu_markera_dostupa._Versiya_3.3_ot_31.01.2023_g.docx) |
@@ -32,7 +32,7 @@
 | `chunked` | `/api/gusmev/order` затем `/api/gusmev/push/chunked` | Backend создаёт ZIP и автоматически отправляет части; имена нескольких частей начинаются с `.z001`, а поле `chunk` - с `0` |
 | `adaptive` | `/api/gusmev/push` либо `/order` затем `/push/chunked` | Прямой push допустим для архива не более 50 МБ без внедряемого `orderId`; иначе нужен `orderId` и chunked-путь |
 
-Для chunked-отправки спецификация v1.14 требует `meta` на каждой части, размер каждой непоследней части от 5 до 50 МБ, последней - не более 50 МБ, индексы `0..n-1` и завершение всей серии не позднее пяти минут. Реестр сейчас задаёт `chunkSize=5_000_000`.
+Для chunked-отправки спецификация v1.14 требовала `meta` на каждой части (в v1.15 параметр убран как избыточный, backend пока его передаёт), размер каждой непоследней части от 5 до 50 МБ, последней - не более 50 МБ, индексы `0..n-1` и завершение всей серии не позднее пяти минут. Реестр сейчас задаёт `chunkSize=5_000_000`.
 
 Поле `region` - runtime-код ОКАТО пользователя. Оно не может быть одним фиксированным значением для всех заявлений услуги.
 

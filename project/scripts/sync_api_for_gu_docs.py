@@ -85,9 +85,9 @@ DOCUMENTS: List[Dict[str, Optional[str]]] = [
     ),
     _doc(
         "core-specification",
-        "Спецификация API ЕПГУ, версия 1.14",
-        "2026-01-29",
-        "Specifikaciya_API_EPGU_v1_14.docx",
+        "Спецификация API ЕПГУ, версия 1.15",
+        "2026-09-07",
+        "Specifikaciya_API_EPGU_v1_15.docx",
     ),
     _doc(
         "service-specification",

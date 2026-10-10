@@ -3,14 +3,15 @@
 
 The transport and archive composition below are reviewed facts from the
 service specifications.  A profile is marked ``verified`` only when the repo
-contains a service-specific editable template, schema where applicable, and
-contract tests.  Other catalogue entries remain selectable/referenceable in
+contains a service-specific builder (``epgu.services.goskey`` or
+``epgu.services.fssp``), schema where applicable, and contract tests.  Other catalogue entries remain selectable/referenceable in
 the UI but cannot be submitted through an invented generic XML format.
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 from pathlib import Path
 from typing import Any, Dict, List
@@ -193,6 +194,9 @@ PROFILES: Dict[str, Dict[str, Any]] = {
 }
 
 
+FSSP_FORM_SERVICES = {"60010153", "10000000352"}
+
+
 def build_profiles() -> Dict[str, Any]:
     """Return the deterministic registry payload without mutating the tree."""
     catalogue = json.loads((DOCS_ROOT / "catalog.json").read_text(encoding="utf-8"))
@@ -221,7 +225,8 @@ def build_profiles() -> Dict[str, Any]:
         code = item.get("serviceCode")
         if not code:
             continue
-        profile = dict(PROFILES[str(code)])
+        # Глубокая копия: правки ниже не должны менять общий PROFILES.
+        profile = copy.deepcopy(PROFILES[str(code)])
         profile.update(
             {
                 "serviceCode": code,
@@ -249,63 +254,27 @@ def build_profiles() -> Dict[str, Any]:
                 "officialAssets": assets_by_code.get(str(code), []),
             }
         )
-        if code == "60010153":
-            profile["unavailableReason"] = (
-                "Официальная схема и транспорт проверены, но текущий XML содержит "
-                "демонстрационные данны. Отправка закрыта до типизированной формы и fail-closed валидации полей."
-            )
+        if code in FSSP_FORM_SERVICES:
+            # Оба XML собирает построитель epgu.services.fssp из полей формы
+            # и до резервирования номера сверяет piev_epgu.xml с XSD ФССП.
+            # Шаблоны из спецификации и подстановки в них не используются,
+            # лишние файлы в архив не попадают.
+            profile["submission"]["allowAdditionalFiles"] = False
             profile["submission"]["documents"][0].update(
-                {"sourceFile": "req.xml", "validation": "well-formed"}
+                {"generator": "fssp", "validation": "well-formed"}
             )
             profile["submission"]["documents"][1].update(
-                {
-                    "sourceFile": "piev_epgu.xml",
-                    "schemaFile": "piev_epgu.xsd",
-                    "validation": "xsd",
-                }
+                {"generator": "fssp", "schemaFile": "piev_epgu.xsd", "validation": "xsd"}
             )
-            profile["transforms"] = [
-                {
-                    "documentId": "transport",
-                    "selector": {
-                        "namespace": "urn://x-artifacts-fssp-ru/mvv/smev3/epgu/1.0.1",
-                        "localName": "OrderId",
-                    },
-                    "value": "{orderId}",
-                },
-                {
-                    "documentId": "transport",
-                    "selector": {
-                        "namespace": "urn://x-artifacts-fssp-ru/mvv/smev3/epgu/1.0.1",
-                        "localName": "Date",
-                    },
-                    "value": "{now}",
-                },
-                {
-                    "documentId": "transport",
-                    "selector": {
-                        "namespace": "urn://x-artifacts-fssp-ru/mvv/smev3/epgu/1.0.1",
-                        "localName": "StatementDate",
-                    },
-                    "value": "{date}",
-                },
-                {
-                    "documentId": "request",
-                    "selector": {
-                        "namespace": "http://www.fssprus.ru/namespace/incoming/2019/1",
-                        "localName": "ExternalKey",
-                    },
-                    "value": "{orderId}",
-                },
-                {
-                    "documentId": "request",
-                    "selector": {
-                        "namespace": "http://www.fssprus.ru/namespace/incoming/2019/1",
-                        "localName": "DocDate",
-                    },
-                    "value": "{date}",
-                },
-            ]
+            profile["status"] = "verified"
+            profile["available"] = True
+            profile["unavailableReason"] = ""
+        if code == "10000000396":
+            profile["unavailableReason"] = (
+                "Услуга только для физических лиц (ФЛ, ИГ): заявитель всегда должник, "
+                "представителя нет. Организация подать её через API от своего имени "
+                "не может, поэтому построитель не включён."
+            )
         goskey_capabilities = {
             "10000000374": [
                 {

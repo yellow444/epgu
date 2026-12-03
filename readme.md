@@ -7,11 +7,13 @@
 [![Просмотры репозитория за 14 дней, датированный снимок GitHub Traffic](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyellow444%2Fepgu%2Fmain%2Fproject%2Fdocs%2Fmetrics%2Fviews.json)](./project/docs/metrics/README.md)
 [![Клонирования за 14 дней, датированный снимок GitHub Traffic](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyellow444%2Fepgu%2Fmain%2Fproject%2Fdocs%2Fmetrics%2Fclones.json)](./project/docs/metrics/README.md)
 
-Монорепозиторий для интеграции с API ЕПГУ/ГУСМЭВ: FastAPI-шлюз, React-интерфейс и отдельная Python-библиотека `epgu-api`.
+EPGU помогает подключиться к API Госуслуг (API ЕПГУ), разобраться с API-ключом и правилами выбранной услуги, а затем проверить первый запрос. Есть гайд с кликабельными схемами, предпросмотр XML, Python SDK, HTTP API и MCP.
 
 **[Посмотреть интерфейс](./project/docs/epgu-interface.jpg) · [Запустить демо ФССП](./project/epgu/PUBLIC_SINGLE_ORG.md#полный-цикл-одной-командой) · [Запустить веб-интерфейс](./project/api-gosuslugi-client/README.md#локальный-запуск)**
 
 Демо ФССП работает локально на имитации ответов Госуслуг и запускается без API-ключа.
+
+[Как начать подключение к API Госуслуг](https://habr.com/ru/articles/1113364/) · [Тестирование API Госуслуг из Python через PyCades](https://habr.com/ru/articles/793028/). Если нужно выгружать уведомления из кабинета, см. [EPGU Bell](https://github.com/yellow444/epgu-bell).
 
 Автор проекта: **Максим Ситников (yellow444)**. [Лицензии и атрибуция](./project/ATTRIBUTION.md).
 

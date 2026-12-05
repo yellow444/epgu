@@ -145,23 +145,19 @@ def test_search_deterministic(kb):
     assert kb.search("API", limit=50) == kb.search("API", limit=50)
 
 
-def test_pagination_no_dup_no_gap(kb):
-    full = kb.search("api", limit=50)
-    assert full["next_cursor"] is None
-    total = len(full["items"])
-    assert total > 6
+def test_pagination_no_dup_no_gap(kb, api_search_results):
+    assert len(api_search_results) > 6
     page1 = kb.search("api", limit=4)
     assert page1["next_cursor"]
-    page2 = kb.search("api", limit=total - 4, cursor=page1["next_cursor"])
-    assert page2["next_cursor"] is None
+    page2 = kb.search("api", limit=50, cursor=page1["next_cursor"])
     merged = page1["items"] + page2["items"]
-    assert merged == full["items"]
+    assert merged == api_search_results[:54]
+    assert bool(page2["next_cursor"]) == (len(api_search_results) > 54)
     keys = [(i["type"], i["route_id"], i["id"]) for i in merged]
     assert len(keys) == len(set(keys))
 
 
-def test_pagination_walks_all_pages(kb):
-    full = kb.search("api", limit=50)["items"]
+def test_pagination_walks_all_pages(kb, api_search_results):
     seen, cursor = [], None
     for _ in range(100):
         page = kb.search("api", limit=3, cursor=cursor)
@@ -169,7 +165,8 @@ def test_pagination_walks_all_pages(kb):
         cursor = page["next_cursor"]
         if cursor is None:
             break
-    assert seen == full
+    assert cursor is None
+    assert seen == api_search_results
 
 
 def _tamper(cursor):
@@ -246,7 +243,7 @@ def test_results_are_copies(kb):
     meta["dataset"]["id"] = "BROKEN"
     meta["counts"]["routes"] = 0
     assert kb.meta()["dataset"]["id"] == "epgu-integration-guide"
-    assert kb.meta()["counts"]["routes"] == 10
+    assert kb.meta()["counts"]["routes"] == 11
 
     page = kb.search("api", limit=2)
     page["items"].clear()

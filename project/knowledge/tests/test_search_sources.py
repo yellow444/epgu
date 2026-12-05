@@ -82,9 +82,8 @@ def test_domain_filter_keeps_node_refs(kb, raw_data):
         assert item["source_ids"] == expected_refs(raw_data, item)
 
 
-def test_pages_carry_the_same_refs(kb):
-    full = kb.search("api", limit=50)["items"]
-    assert len(full) >= 4
+def test_pages_carry_the_same_refs(kb, api_search_results):
+    assert len(api_search_results) >= 4
     collected, cursor = [], None
     while True:
         page = kb.search("api", limit=3, cursor=cursor)
@@ -92,7 +91,7 @@ def test_pages_carry_the_same_refs(kb):
         cursor = page["next_cursor"]
         if cursor is None:
             break
-    assert collected == full
+    assert collected == api_search_results
 
 
 def _tiny(node_sources, note_sources):

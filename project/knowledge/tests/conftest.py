@@ -31,6 +31,19 @@ def kb():
 
 
 @pytest.fixture()
+def api_search_results(kb):
+    results = []
+    cursor = None
+    for _ in range(100):
+        page = kb.search("api", limit=50, cursor=cursor)
+        results.extend(page["items"])
+        cursor = page["next_cursor"]
+        if cursor is None:
+            return results
+    pytest.fail("Поиск по API не дошёл до последней страницы")
+
+
+@pytest.fixture()
 def write_dataset(tmp_path, raw_data):
     """Записать изменённую копию набора и вернуть путь."""
 

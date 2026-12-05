@@ -118,6 +118,20 @@ test('current regulation independent route is preserved instead of declaring cab
   expect(within(detail).getByRole('link', { name: /Регламент подключения API ЕПГУ/ })).toHaveAttribute('href', SOURCES.apiRegulation.url);
 });
 
+test('a hotel can follow the vendor route to the reporting deadlines', () => {
+  render(<IntegrationGuide />);
+  const navigation = screen.getByRole('navigation', { name: 'Маршруты интеграций' });
+  fireEvent.click(within(navigation).getByRole('button', { name: 'Бизнес и жизненные ситуации' }));
+  const start = screen.getByRole('region', { name: 'Кто подаёт и как часто?' });
+  fireEvent.click(within(start).getByRole('button', { name: 'Гостиница с готовой системой' }));
+  const hotel = screen.getByRole('region', { name: 'Гостиница с готовой системой' });
+  expect(within(hotel).getByText(/10000000588 доступна ЮЛ и ИП/)).toBeInTheDocument();
+  fireEvent.click(within(hotel).getByRole('button', { name: 'Проверить сроки подачи' }));
+  const timing = screen.getByRole('region', { name: 'Сроки передачи сведений в МВД' });
+  expect(within(timing).getByRole('link', { name: /ПП РФ № 310/ })).toHaveAttribute('href', SOURCES.hotelTransfer.url);
+  expect(window.location.hash).toBe('#guide/business/hotel-timing');
+});
+
 describe('data origin', () => {
   test('starts from the bundled copy and keeps it when the server is unreachable', async () => {
     global.fetch.mockImplementation(() => Promise.reject(new Error('offline')));

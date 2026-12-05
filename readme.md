@@ -26,6 +26,7 @@ EPGU помогает подключиться к API Госуслуг (API ЕП
 расчёт доступны через HTTP API и MCP (Model Context Protocol).
 [Как запустить и что действительно проверено](./project/epgu/PUBLIC_RELEASE_2026-11-07.md).
 
+[Как подключаться бизнесу: гостиницы, готовая и своя ИС, сроки и требования](./project/docs/guides/BUSINESS_ROUTES.md).
 [Изменения ЕСИА, API ЕПГУ, MAX и цифрового рубля: сверка 26.11.2026](./project/docs/PLATFORM_CHANGES_2026-11-26.md).
 [Границы реализации и актуальность общего гайда UI/HTTP/MCP](./project/docs/IMPLEMENTATION_STATUS.md).
 

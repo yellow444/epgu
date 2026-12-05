@@ -37,7 +37,7 @@ def test_validate_is_empty(kb):
 
 def test_counts(kb):
     counts = kb.meta()["counts"]
-    assert counts == {"routes": 10, "nodes": 57, "sources": 32, "notes": 13}
+    assert counts == {"routes": 11, "nodes": 64, "sources": 42, "notes": 13}
 
 
 def test_officiality_mapping_is_exact(raw_data):
@@ -73,7 +73,7 @@ def test_empty_warning_is_null(raw_data):
 def test_provenance(kb):
     ds = kb.meta()["dataset"]
     assert re.fullmatch(r"[0-9a-f]{64}", ds["generated_from"]["sha256"])
-    assert ds["reviewed_at"] == "2026-11-26"
+    assert ds["reviewed_at"] == "2026-12-05"
     assert kb.get_source("apiSpec")["version"] == "1.15"
     assert kb.get_source("esia")["version"] == "3.66"
     # The editorial date must not silently re-date unrelated older sources.
@@ -177,7 +177,8 @@ SECRET_PATTERNS = {
     "Bearer ": re.compile(r"Bearer\s+\S", re.I),
     "ИНН/12 цифр подряд": re.compile(r"(?<!\d)\d{12}(?!\d)"),
     "СНИЛС 123-456-789 01": re.compile(r"(?<!\d)\d{3}-\d{3}-\d{3}[ -]\d{2}(?!\d)"),
-    "11 цифр подряд": re.compile(r"(?<!\d)\d{11}(?!\d)"),
+    # 10000000588 — опубликованный сервисный код услуги для гостиниц.
+    "11 цифр подряд": re.compile(r"(?<!\d)(?!10000000588(?!\d))\d{11}(?!\d)"),
     "закрытый ключ PEM": re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"),
     "email": re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"),
     "длинный токен (40+ знаков base64/hex без пробелов)": re.compile(r"[A-Za-z0-9+/_-]{40,}"),

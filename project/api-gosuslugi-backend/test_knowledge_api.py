@@ -120,27 +120,29 @@ def test_search_items_carry_resolvable_source_ids(client):
 
 
 def test_search_pagination_has_no_gaps_or_duplicates(client):
-    full = client.get("/v1/knowledge/search", params={"q": "api", "limit": 50}).json()
-    assert len(full["items"]) >= 4, "для проверки пагинации нужно хотя бы четыре результата"
-
     def key(item):
         return (item["type"], item["route_id"], item["node_id"], item["id"])
 
-    collected, cursor, pages = [], None, 0
-    while True:
-        params = {"q": "api", "limit": 2}
-        if cursor:
-            params["cursor"] = cursor
-        page = client.get("/v1/knowledge/search", params=params).json()
-        assert len(page["items"]) <= 2
-        collected.extend(page["items"])
-        cursor = page["next_cursor"]
-        pages += 1
-        if not cursor:
-            break
-        assert pages < 100
-    assert pages >= 2
-    assert [key(i) for i in collected] == [key(i) for i in full["items"]]
+    def collect(limit):
+        items = []
+        cursor = None
+        for _ in range(100):
+            params = {"q": "api", "limit": limit}
+            if cursor:
+                params["cursor"] = cursor
+            response = client.get("/v1/knowledge/search", params=params)
+            assert response.status_code == 200
+            page = response.json()
+            assert len(page["items"]) <= limit
+            items.extend(page["items"])
+            cursor = page["next_cursor"]
+            if cursor is None:
+                return items
+        pytest.fail("Поиск по API не дошёл до последней страницы")
+
+    collected = collect(2)
+    assert len(collected) >= 4
+    assert [key(i) for i in collected] == [key(i) for i in collect(50)]
     assert len({key(i) for i in collected}) == len(collected)
 
 

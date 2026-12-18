@@ -70,6 +70,9 @@ Repository = "https://github.com/yellow444/epgu"
 Issues = "https://github.com/yellow444/epgu/issues"
 Documentation = "https://github.com/yellow444/epgu/tree/main/python-epgu"
 Changelog = "https://github.com/yellow444/epgu/blob/main/python-epgu/CHANGELOG.md"
+"Commercial Support" = "https://t.me/magnMaks"
+"Notifications Connector" = "https://github.com/yellow444/epgu/tree/main"
+"Author Email" = "mailto:yellow444@gmail.com"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/epgu"]

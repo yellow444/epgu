@@ -54,6 +54,14 @@ beforeEach(() => {
 });
 
 describe('App Component Basic Rendering Tests', () => {
+  test('opens a free integration guide deep link without private add-ons', () => {
+    window.history.replaceState(null, '', '#guide/epgu-vendor/no-org');
+    render(<App />);
+    expect(screen.getByRole('heading', { name: 'Гайд по интеграциям' })).toBeInTheDocument();
+    expect(screen.getByText(/Подтверждённого общего маршрута/)).toBeInTheDocument();
+    window.history.replaceState(null, '', '/');
+  });
+
   test('renders main heading and tab buttons', () => {
     render(<App />);
     expect(screen.getByText('API Client')).toBeInTheDocument();

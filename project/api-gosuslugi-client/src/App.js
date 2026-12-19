@@ -67,6 +67,7 @@ import FsspForm, {
 import PublicSetup from './components/PublicSetup/PublicSetup';
 import Gospochta from './components/Gospochta/Gospochta';
 import InboundLog from './components/InboundLog/InboundLog';
+import IntegrationGuide from './components/IntegrationGuide/IntegrationGuide';
 import {
   applyServiceTransforms,
   buildXmlFilesForService,
@@ -130,8 +131,15 @@ function App({ headerExtra = null, extraTabs = [], requestedTab = null, onReques
   const [allowBtn, setAllowBtn] = useState(true);
   const [leftWidth, setLeftWidth] = useState(50);
   const [currentTab, setCurrentTab] = useState(
-    sessionStorage.getItem('currentTab') || 'main'
+    window.location.hash.startsWith('#guide/') ? 'guide' : sessionStorage.getItem('currentTab') || 'main'
   );
+  useEffect(() => {
+    const openGuide = () => {
+      if (window.location.hash.startsWith('#guide/')) setCurrentTab('guide');
+    };
+    window.addEventListener('hashchange', openGuide);
+    return () => window.removeEventListener('hashchange', openGuide);
+  }, []);
   const [selectItem, setSelectItem] = useState([]);
   // Сертификаты, токен, API key и OrderID
   const cancelTokenSourceRef = useRef(null);
@@ -1141,11 +1149,17 @@ function App({ headerExtra = null, extraTabs = [], requestedTab = null, onReques
             <Menu
               mode="horizontal"
               selectedKeys={[currentTab]}
-              onClick={({ key }) => setCurrentTab(key)}
+              onClick={({ key }) => {
+                setCurrentTab(key);
+                if (key !== 'guide' && window.location.hash.startsWith('#guide/')) {
+                  window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+              }}
               style={{ border: 'none', fontWeight: 500, flex: 1, minWidth: 0 }}
               items={[
                 { key: 'main', icon: <HomeOutlined />, label: 'Главная' },
                 { key: 'setup', icon: <SettingOutlined />, label: 'Настройка' },
+                { key: 'guide', icon: <FileTextOutlined />, label: 'Гайд по интеграциям' },
                 { key: 'xml', icon: <CodeOutlined />, label: 'Редактор XML' },
                 { key: 'requests', icon: <UnorderedListOutlined />, label: 'Запросы' },
                 { key: 'inbound', icon: <InboxOutlined />, label: 'Входящие' },
@@ -1619,6 +1633,7 @@ function App({ headerExtra = null, extraTabs = [], requestedTab = null, onReques
             <PublicSetup />
           )}
           {currentTab === 'inbound' && <InboundLog />}
+          {currentTab === 'guide' && <IntegrationGuide />}
           {currentTab === 'gospochta' && <Gospochta />}
           {extraTabs.map((tab) =>
             currentTab === tab.key ? <React.Fragment key={tab.key}>{tab.render()}</React.Fragment> : null

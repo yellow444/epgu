@@ -272,6 +272,10 @@ except ServiceConfigError as exc:
 @asynccontextmanager
 async def lifespan(_application: FastAPI):
     """Load optional CSP state without preventing catalogue-only operation."""
+    logger.info(
+        "Коммерческая поддержка, настройка КриптоПро/ЕПГУ и Bell Multi: "
+        "https://t.me/magnMaks"
+    )
     try:
         load_certificates()
     except Exception as exc:

@@ -13,12 +13,12 @@
 
 **Выберите инструмент.** EPGU предоставляет REST-шлюз, UI и реестр услуг. [python-epgu](https://github.com/yellow444/python-epgu) даёт SDK для своего Python-кода. [EPGU Bell](https://github.com/yellow444/epgu-bell) выгружает уведомления для 1С, Битрикс24 и других систем.
 
-[![GitHub Stars](https://img.shields.io/github/stars/yellow444/epgu?style=flat&logo=github&label=Stars)](https://github.com/yellow444/epgu)
-[![GitHub Forks](https://img.shields.io/github/forks/yellow444/epgu?style=flat&logo=github&label=Forks)](https://github.com/yellow444/epgu/forks)
+## Полезно? Поставьте звезду на GitHub
+
+[![Звёзды GitHub](https://img.shields.io/github/stars/yellow444/epgu?style=flat&logo=github&label=Stars)](https://github.com/yellow444/epgu#start-of-content)
+[![Клонирования и просмотры за 7 дней](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyellow444%2Fepgu%2Ftraffic-badges%2Fepgu.json&cacheSeconds=3600)](./project/docs/metrics/README.md)
 [![Web: AGPL or commercial agreement](https://img.shields.io/badge/Web-AGPL%20%2F%20Commercial-blue?style=flat)](./project/LICENSING.md)
 [![SDK, knowledge, MCP: Apache-2.0](https://img.shields.io/badge/SDK%20%7C%20knowledge%20%7C%20MCP-Apache--2.0-blue?style=flat)](./project/LICENSING.md)
-[![Просмотры репозитория за 14 дней, датированный снимок GitHub Traffic](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyellow444%2Fepgu%2Fmain%2Fproject%2Fdocs%2Fmetrics%2Fviews.json)](./project/docs/metrics/README.md)
-[![Клонирования за 14 дней, датированный снимок GitHub Traffic](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fyellow444%2Fepgu%2Fmain%2Fproject%2Fdocs%2Fmetrics%2Fclones.json)](./project/docs/metrics/README.md)
 
 [Как начать подключение к API Госуслуг](https://habr.com/ru/articles/1113364/) · [Тестирование API Госуслуг из Python через PyCades](https://habr.com/ru/articles/793028/).
 
@@ -34,8 +34,6 @@
 [Как подключаться бизнесу: гостиницы, готовая и своя ИС, сроки и требования](./project/docs/guides/BUSINESS_ROUTES.md).
 [Изменения ЕСИА, API ЕПГУ, MAX и цифрового рубля: сверка 26.11.2026](./project/docs/PLATFORM_CHANGES_2026-11-26.md).
 [Границы реализации и актуальность общего гайда UI/HTTP/MCP](./project/docs/IMPLEMENTATION_STATUS.md).
-
-**Проект оказался полезен? Поставьте ⭐ [yellow444/epgu](https://github.com/yellow444/epgu)** — так вы поддержите развитие открытого инструментария для интеграции с Госуслугами. Нашли ошибку или недостающий сценарий? [Создайте issue](https://github.com/yellow444/epgu/issues), не прикладывая персональные данные, API-ключи, PIN-коды и закрытые ключи.
 
 [Быстрый старт](#быстрый-старт) · [Инструкция запуска](./project/docs/HOWTO.md) · [Документация](./project/docs/README.md) · [Python SDK](https://github.com/yellow444/python-epgu) · [Postman](./project/docs/postman) · [О статистике](./project/docs/metrics/README.md)
 
@@ -165,11 +163,7 @@ SDK epgu-api 0.4.0, knowledge 0.2.0 и MCP 0.2.0 распространяютс�
 
 ## Поддержать проект
 
-Дочитали и нашли полезное? Поддержите проект звездой:
-
-[![Поддержать проект: перейти к кнопке Star на GitHub](https://img.shields.io/badge/Support-Star_on_GitHub-ffca28?style=for-the-badge&logo=github&logoColor=black)](https://github.com/yellow444/epgu#start-of-content)
-
-Ссылка возвращает к верхней части репозитория: нажмите **Star** справа вверху. Сам бейдж не ставит звезду автоматически.
+[Поставьте звезду на GitHub](https://github.com/yellow444/epgu#start-of-content) или [обсудите внедрение на субподряде](https://t.me/magnMaks).
 
 ## Технические границы
 
